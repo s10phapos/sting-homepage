@@ -34,3 +34,18 @@ create policy "Allow public read/write consult" on consult_posts
 
 create policy "Allow public read/write free" on free_posts
   for all using (true) with check (true);
+
+create table if not exists admin_settings (
+  key text primary key,
+  value text not null
+);
+
+alter table admin_settings enable row level security;
+
+create policy "Allow public read/write admin_settings" on admin_settings
+  for all using (true) with check (true);
+
+insert into admin_settings (key, value)
+values ('admin_password', 'sting2026')
+on conflict (key) do nothing;
+

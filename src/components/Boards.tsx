@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
-import { Lock, PenLine } from 'lucide-react';
+import { KeyRound, Lock, LogOut, PenLine, ShieldCheck } from 'lucide-react';
 import {
   addFreeComment,
+  changeAdminPassword,
   createConsultPost,
   createFreePost,
   fetchConsultPosts,
   fetchFreePosts,
   updateConsultReply,
+  verifyAdminPassword,
   type ConsultPost,
   type FreePost,
 } from '../lib/boardStore';
@@ -17,9 +19,49 @@ export function ConsultBoard() {
   const [posts, setPosts] = useState<ConsultPost[]>([]);
   const [filter, setFilter] = useState('전체');
   const [adminMode, setAdminMode] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
+  const [loginPw, setLoginPw] = useState('');
+  const [loginError, setLoginError] = useState('');
+  const [changePwOpen, setChangePwOpen] = useState(false);
+  const [curPw, setCurPw] = useState('');
+  const [newPw, setNewPw] = useState('');
+  const [confirmPw, setConfirmPw] = useState('');
+  const [changePwMsg, setChangePwMsg] = useState('');
   const [writeOpen, setWriteOpen] = useState(false);
   const [selected, setSelected] = useState<ConsultPost | null>(null);
   const [replyText, setReplyText] = useState('');
+
+  const handleAdminLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const ok = await verifyAdminPassword(loginPw);
+    if (ok) {
+      setAdminMode(true);
+      setLoginOpen(false);
+      setLoginPw('');
+      setLoginError('');
+    } else {
+      setLoginError('비밀번호가 일치하지 않습니다.');
+    }
+  };
+
+  const handleChangePw = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newPw !== confirmPw) {
+      setChangePwMsg('새 비밀번호 확인이 일치하지 않습니다.');
+      return;
+    }
+    const res = await changeAdminPassword(curPw, newPw);
+    if (res.ok) {
+      window.alert(res.message);
+      setChangePwOpen(false);
+      setCurPw('');
+      setNewPw('');
+      setConfirmPw('');
+      setChangePwMsg('');
+    } else {
+      setChangePwMsg(res.message);
+    }
+  };
 
   // Form state
   const [author, setAuthor] = useState('');
@@ -97,14 +139,45 @@ export function ConsultBoard() {
         </div>
 
         <div className="board-actions">
-          <label className="admin-toggle">
-            <input
-              type="checkbox"
-              checked={adminMode}
-              onChange={(e) => setAdminMode(e.target.checked)}
-            />
-            관리자 모드
-          </label>
+          {adminMode ? (
+            <>
+              <span
+                className="admin-toggle"
+                style={{ background: '#DCFCE7', color: '#15803D', fontWeight: 700 }}
+              >
+                <ShieldCheck size={14} /> 관리자 ON
+              </span>
+              <button
+                className="admin-toggle"
+                style={{ border: 'none', fontWeight: 700 }}
+                onClick={() => {
+                  setChangePwMsg('');
+                  setChangePwOpen(true);
+                }}
+              >
+                <KeyRound size={14} /> 비번 변경
+              </button>
+              <button
+                className="admin-toggle"
+                style={{ border: 'none', fontWeight: 700 }}
+                onClick={() => setAdminMode(false)}
+              >
+                <LogOut size={14} /> 로그아웃
+              </button>
+            </>
+          ) : (
+            <button
+              className="admin-toggle"
+              style={{ border: 'none', fontWeight: 700 }}
+              onClick={() => {
+                setLoginError('');
+                setLoginPw('');
+                setLoginOpen(true);
+              }}
+            >
+              <ShieldCheck size={14} /> 관리자 로그인
+            </button>
+          )}
           <button
             className="pill-btn pill-navy"
             style={{ padding: '9px 16px', fontSize: '0.84rem' }}
@@ -326,6 +399,111 @@ export function ConsultBoard() {
                 </button>
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {loginOpen && (
+        <div className="modal-backdrop" onClick={() => setLoginOpen(false)}>
+          <div className="modal" style={{ maxWidth: 400 }} onClick={(e) => e.stopPropagation()}>
+            <div className="modal-head">
+              <h3>관리자 로그인</h3>
+              <button className="close-btn" onClick={() => setLoginOpen(false)}>
+                &times;
+              </button>
+            </div>
+            <form onSubmit={handleAdminLogin}>
+              <div className="form-group">
+                <label>관리자 비밀번호</label>
+                <input
+                  type="password"
+                  required
+                  autoFocus
+                  value={loginPw}
+                  onChange={(e) => setLoginPw(e.target.value)}
+                  placeholder="비밀번호를 입력해 주세요"
+                />
+              </div>
+              {loginError && (
+                <p style={{ color: '#DC2626', fontSize: '0.84rem', marginBottom: 12 }}>
+                  {loginError}
+                </p>
+              )}
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
+                <button
+                  type="button"
+                  className="pill-btn pill-soft"
+                  onClick={() => setLoginOpen(false)}
+                >
+                  취소
+                </button>
+                <button type="submit" className="pill-btn pill-navy">
+                  로그인
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {changePwOpen && (
+        <div className="modal-backdrop" onClick={() => setChangePwOpen(false)}>
+          <div className="modal" style={{ maxWidth: 420 }} onClick={(e) => e.stopPropagation()}>
+            <div className="modal-head">
+              <h3>관리자 비밀번호 변경</h3>
+              <button className="close-btn" onClick={() => setChangePwOpen(false)}>
+                &times;
+              </button>
+            </div>
+            <form onSubmit={handleChangePw}>
+              <div className="form-group">
+                <label>현재 비밀번호</label>
+                <input
+                  type="password"
+                  required
+                  value={curPw}
+                  onChange={(e) => setCurPw(e.target.value)}
+                  placeholder="현재 비밀번호 입력"
+                />
+              </div>
+              <div className="form-group">
+                <label>새 비밀번호 (4자 이상)</label>
+                <input
+                  type="password"
+                  required
+                  value={newPw}
+                  onChange={(e) => setNewPw(e.target.value)}
+                  placeholder="새 비밀번호 입력"
+                />
+              </div>
+              <div className="form-group">
+                <label>새 비밀번호 확인</label>
+                <input
+                  type="password"
+                  required
+                  value={confirmPw}
+                  onChange={(e) => setConfirmPw(e.target.value)}
+                  placeholder="새 비밀번호 다시 입력"
+                />
+              </div>
+              {changePwMsg && (
+                <p style={{ color: '#DC2626', fontSize: '0.84rem', marginBottom: 12 }}>
+                  {changePwMsg}
+                </p>
+              )}
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
+                <button
+                  type="button"
+                  className="pill-btn pill-soft"
+                  onClick={() => setChangePwOpen(false)}
+                >
+                  취소
+                </button>
+                <button type="submit" className="pill-btn pill-navy">
+                  비밀번호 변경
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}

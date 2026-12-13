@@ -194,3 +194,44 @@ export async function addFreeComment(
   writeLocal(FREE_KEY, next);
   return next;
 }
+
+const ADMIN_PW_KEY = 'sting_admin_pw_v1';
+const DEFAULT_ADMIN_PW = 'sting2026';
+
+export async function getAdminPassword(): Promise<string> {
+  if (supabase) {
+    const { data, error } = await supabase
+      .from('admin_settings')
+      .select('value')
+      .eq('key', 'admin_password')
+      .single();
+    if (!error && data?.value) return data.value as string;
+  }
+  return readLocal<string>(ADMIN_PW_KEY, DEFAULT_ADMIN_PW);
+}
+
+export async function verifyAdminPassword(input: string): Promise<boolean> {
+  const current = await getAdminPassword();
+  return input === current;
+}
+
+export async function changeAdminPassword(
+  currentInput: string,
+  newPassword: string
+): Promise<{ ok: boolean; message: string }> {
+  const current = await getAdminPassword();
+  if (currentInput !== current) {
+    return { ok: false, message: '현재 비밀번호가 일치하지 않습니다.' };
+  }
+  if (newPassword.trim().length < 4) {
+    return { ok: false, message: '새 비밀번호는 4자 이상 입력해 주세요.' };
+  }
+  if (supabase) {
+    await supabase
+      .from('admin_settings')
+      .upsert({ key: 'admin_password', value: newPassword.trim() });
+  }
+  writeLocal(ADMIN_PW_KEY, newPassword.trim());
+  return { ok: true, message: '관리자 비밀번호가 변경되었습니다.' };
+}
+
