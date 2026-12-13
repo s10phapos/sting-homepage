@@ -59,7 +59,7 @@ export default function App() {
 
         <div className="gnb-inner">
           <button className="brand" onClick={() => goPage('home')}>
-            <img src="/sting-logo.png" alt="STING STUDY CAFE 로고" />
+            <img src="./sting-logo.png" alt="STING STUDY CAFE 로고" />
             <div>
               <span className="brand-name">스팅 관리형 독서실 카페</span>
               <span className="brand-sub">STUDY · FOCUS · SUCCESS</span>
@@ -152,7 +152,7 @@ export default function App() {
                       실전형 1~9교시 교시제 · 핸드폰 의무 수거 · 과목별 전담 멘토
                     </div>
                     <div className="hero-emblem-box">
-                      <img src="/sting-logo.png" alt="STING 엠블럼" />
+                      <img src="./sting-logo.png" alt="STING 엠블럼" />
                       <div>
                         <strong>STING 순천신대점</strong>
                         <span>2027 윈터스쿨 15% OFF</span>
