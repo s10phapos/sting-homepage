@@ -7,6 +7,7 @@ import {
   createFreePost,
   fetchConsultPosts,
   fetchFreePosts,
+  isDbConnected,
   updateConsultReply,
   verifyAdminPassword,
   type ConsultPost,
@@ -145,7 +146,7 @@ export function ConsultBoard() {
                 className="admin-toggle"
                 style={{ background: '#DCFCE7', color: '#15803D', fontWeight: 700 }}
               >
-                <ShieldCheck size={14} /> 관리자 ON
+                <ShieldCheck size={14} /> 관리자 ON ({isDbConnected ? 'DB 연결됨' : '로컬 모드'})
               </span>
               <button
                 className="admin-toggle"
