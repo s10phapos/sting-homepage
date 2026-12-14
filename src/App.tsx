@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, MapPin, Menu, Phone, X } from 'lucide-react';
-import { ConsultBoard, FreeBoard } from './components/Boards';
+import { AdminControls, ConsultBoard, FreeBoard } from './components/Boards';
 import {
   HOME_TABS,
   NAV_ITEMS,
@@ -51,6 +51,12 @@ export default function App() {
               </a>
             </div>
             <div className="util-links">
+              <AdminControls
+                adminMode={adminMode}
+                setAdminMode={setAdminMode}
+                variant="util"
+              />
+              <span className="util-sep">|</span>
               <button onClick={() => goPage('consult')}>1:1 상담 문의</button>
               <span className="util-sep">|</span>
               <a href={SITE_LINKS.phoneHref}>전화 {SITE_LINKS.phone}</a>
@@ -118,6 +124,11 @@ export default function App() {
             >
               윈터스쿨 사전예약
             </a>
+            <AdminControls
+              adminMode={adminMode}
+              setAdminMode={setAdminMode}
+              variant="drawer"
+            />
           </div>
         )}
       </header>
@@ -798,7 +809,7 @@ export default function App() {
             </div>
             <section className="sec-block">
               <div className="container">
-                <ConsultBoard adminMode={adminMode} setAdminMode={setAdminMode} />
+                <ConsultBoard adminMode={adminMode} />
               </div>
             </section>
           </div>
@@ -816,7 +827,7 @@ export default function App() {
             </div>
             <section className="sec-block">
               <div className="container">
-                <FreeBoard adminMode={adminMode} setAdminMode={setAdminMode} />
+                <FreeBoard adminMode={adminMode} />
               </div>
             </section>
           </div>

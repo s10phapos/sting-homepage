@@ -31,12 +31,21 @@ import {
 
 const CONSULT_CATS = ['전체', '윈터스쿨', '정규반', '입시상담', '기타'];
 
-interface BoardProps {
+interface AdminControlsProps {
   adminMode: boolean;
   setAdminMode: (val: boolean) => void;
+  variant?: 'util' | 'drawer';
 }
 
-function AdminControls({ adminMode, setAdminMode }: BoardProps) {
+interface BoardProps {
+  adminMode: boolean;
+}
+
+export function AdminControls({
+  adminMode,
+  setAdminMode,
+  variant = 'util',
+}: AdminControlsProps) {
   const [loginOpen, setLoginOpen] = useState(false);
   const [loginPw, setLoginPw] = useState('');
   const [loginError, setLoginError] = useState('');
@@ -80,44 +89,95 @@ function AdminControls({ adminMode, setAdminMode }: BoardProps) {
 
   return (
     <>
-      {adminMode ? (
-        <>
-          <span
-            className="admin-toggle"
-            style={{ background: '#DCFCE7', color: '#15803D', fontWeight: 700 }}
-          >
-            <ShieldCheck size={14} /> 관리자 ON ({isDbConnected ? 'DB 연결됨' : '로컬 모드'})
-          </span>
+      {variant === 'util' ? (
+        adminMode ? (
+          <>
+            <span
+              style={{
+                color: '#15803D',
+                fontWeight: 700,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 4,
+                whiteSpace: 'nowrap',
+              }}
+            >
+              <ShieldCheck size={13} /> 관리자 ON ({isDbConnected ? 'DB' : '로컬'})
+            </span>
+            <span className="util-sep">|</span>
+            <button
+              onClick={() => {
+                setChangePwMsg('');
+                setChangePwOpen(true);
+              }}
+            >
+              비번 변경
+            </button>
+            <span className="util-sep">|</span>
+            <button onClick={() => setAdminMode(false)}>로그아웃</button>
+          </>
+        ) : (
           <button
-            className="admin-toggle"
-            style={{ border: 'none', fontWeight: 700 }}
             onClick={() => {
-              setChangePwMsg('');
-              setChangePwOpen(true);
+              setLoginError('');
+              setLoginPw('');
+              setLoginOpen(true);
             }}
           >
-            <KeyRound size={14} /> 비번 변경
+            관리자 로그인
           </button>
-          <button
-            className="admin-toggle"
-            style={{ border: 'none', fontWeight: 700 }}
-            onClick={() => setAdminMode(false)}
-          >
-            <LogOut size={14} /> 로그아웃
-          </button>
-        </>
+        )
       ) : (
-        <button
-          className="admin-toggle"
-          style={{ border: 'none', fontWeight: 700 }}
-          onClick={() => {
-            setLoginError('');
-            setLoginPw('');
-            setLoginOpen(true);
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: 8,
+            paddingTop: 8,
+            marginTop: 4,
+            borderTop: '1px solid var(--border)',
           }}
         >
-          <ShieldCheck size={14} /> 관리자 로그인
-        </button>
+          {adminMode ? (
+            <>
+              <span
+                className="admin-toggle"
+                style={{ background: '#DCFCE7', color: '#15803D', fontWeight: 700 }}
+              >
+                <ShieldCheck size={14} /> 관리자 ON ({isDbConnected ? 'DB 연결됨' : '로컬 모드'})
+              </span>
+              <button
+                className="admin-toggle"
+                style={{ border: 'none', fontWeight: 700 }}
+                onClick={() => {
+                  setChangePwMsg('');
+                  setChangePwOpen(true);
+                }}
+              >
+                <KeyRound size={14} /> 비번 변경
+              </button>
+              <button
+                className="admin-toggle"
+                style={{ border: 'none', fontWeight: 700 }}
+                onClick={() => setAdminMode(false)}
+              >
+                <LogOut size={14} /> 로그아웃
+              </button>
+            </>
+          ) : (
+            <button
+              className="admin-toggle"
+              style={{ border: 'none', fontWeight: 700 }}
+              onClick={() => {
+                setLoginError('');
+                setLoginPw('');
+                setLoginOpen(true);
+              }}
+            >
+              <ShieldCheck size={14} /> 관리자 로그인
+            </button>
+          )}
+        </div>
       )}
 
       {loginOpen && (
@@ -238,7 +298,7 @@ function AdminControls({ adminMode, setAdminMode }: BoardProps) {
 
 // ==================== 1:1 CONSULT BOARD ====================
 
-export function ConsultBoard({ adminMode, setAdminMode }: BoardProps) {
+export function ConsultBoard({ adminMode }: BoardProps) {
   const [posts, setPosts] = useState<ConsultPost[]>([]);
   const [filter, setFilter] = useState('전체');
   const [writeOpen, setWriteOpen] = useState(false);
@@ -389,7 +449,6 @@ export function ConsultBoard({ adminMode, setAdminMode }: BoardProps) {
         </div>
 
         <div className="board-actions">
-          <AdminControls adminMode={adminMode} setAdminMode={setAdminMode} />
           <button
             className="pill-btn pill-navy"
             style={{ padding: '9px 16px', fontSize: '0.84rem' }}
@@ -666,7 +725,7 @@ export function ConsultBoard({ adminMode, setAdminMode }: BoardProps) {
 
 // ==================== FREE BOARD ====================
 
-export function FreeBoard({ adminMode, setAdminMode }: BoardProps) {
+export function FreeBoard({ adminMode }: BoardProps) {
   const [posts, setPosts] = useState<FreePost[]>([]);
   const [writeOpen, setWriteOpen] = useState(false);
   const [editingPost, setEditingPost] = useState<FreePost | null>(null);
@@ -820,7 +879,6 @@ export function FreeBoard({ adminMode, setAdminMode }: BoardProps) {
           총 {posts.length}개의 게시글
         </span>
         <div className="board-actions">
-          <AdminControls adminMode={adminMode} setAdminMode={setAdminMode} />
           <button
             className="pill-btn pill-navy"
             style={{ padding: '9px 16px', fontSize: '0.84rem' }}
