@@ -18,6 +18,7 @@ export default function App() {
   const [page, setPage] = useState<PageId>(getPageFromHash);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState(0);
+  const [adminMode, setAdminMode] = useState(false);
 
   useEffect(() => {
     const onHash = () => setPage(getPageFromHash());
@@ -797,7 +798,7 @@ export default function App() {
             </div>
             <section className="sec-block">
               <div className="container">
-                <ConsultBoard />
+                <ConsultBoard adminMode={adminMode} setAdminMode={setAdminMode} />
               </div>
             </section>
           </div>
@@ -815,7 +816,7 @@ export default function App() {
             </div>
             <section className="sec-block">
               <div className="container">
-                <FreeBoard />
+                <FreeBoard adminMode={adminMode} setAdminMode={setAdminMode} />
               </div>
             </section>
           </div>

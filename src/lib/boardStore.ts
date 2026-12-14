@@ -17,6 +17,7 @@ export interface FreeComment {
   author: string;
   text: string;
   date: string;
+  isAdmin?: boolean;
 }
 
 export interface FreePost {
@@ -25,6 +26,7 @@ export interface FreePost {
   title: string;
   author: string;
   date: string;
+  password?: string;
   content: string;
   comments: FreeComment[];
 }
@@ -61,7 +63,7 @@ export const DEFAULT_CONSULT: ConsultPost[] = [
     author: '이수험',
     date: '2026.12.12',
     secret: false,
-    password: '',
+    password: '1234',
     content:
       '좌석 유형이 어떤 것들이 있는지 궁금합니다. 방문해서 직접 보고 선택할 수 있나요?',
     reply: '',
@@ -76,6 +78,7 @@ export const DEFAULT_FREE: FreePost[] = [
       '[공지] 2027.01.02(토) 스팅 관리형 독서실 순천신대점 오픈 & 윈터스쿨 개강 안내',
     author: '관리자',
     date: '2026.12.13',
+    password: '',
     content:
       '순천 신대지구 스팅 관리형 독서실 카페가 2027년 1월 2일(토) 정식 오픈합니다. 현재 15% 할인 사전 예약 및 1:1 현장 대면 상담을 진행 중이니 많은 관심 부탁드립니다.',
     comments: [
@@ -92,6 +95,7 @@ export const DEFAULT_FREE: FreePost[] = [
     title: '윈터스쿨 영단어장 미리 받아볼 수 있나요?',
     author: '예비고3',
     date: '2026.12.13',
+    password: '1234',
     content:
       '블로그에서 자체 기출 영단어장 제작 중이라는 글을 봤는데 개강일에 배부되는 건가요?',
     comments: [],
@@ -100,6 +104,7 @@ export const DEFAULT_FREE: FreePost[] = [
 
 const CONSULT_KEY = 'sting_consult_v2';
 const FREE_KEY = 'sting_free_v2';
+const FREE_PW_MAP_KEY = 'sting_free_pw_map_v1';
 
 function readLocal<T>(key: string, fallback: T): T {
   try {
@@ -117,6 +122,21 @@ function writeLocal<T>(key: string, data: T): void {
     // ignore storage quota errors
   }
 }
+
+function saveLocalFreePostPw(postId: number, pw: string) {
+  if (!pw) return;
+  const map = readLocal<Record<string, string>>(FREE_PW_MAP_KEY, {});
+  map[String(postId)] = pw;
+  writeLocal(FREE_PW_MAP_KEY, map);
+}
+
+export function verifyFreePostPassword(post: FreePost, input: string): boolean {
+  if (post.password && post.password === input) return true;
+  const map = readLocal<Record<string, string>>(FREE_PW_MAP_KEY, {});
+  return Boolean(map[String(post.id)] && map[String(post.id)] === input);
+}
+
+// ==================== CONSULT BOARD ====================
 
 export async function fetchConsultPosts(): Promise<ConsultPost[]> {
   if (supabase) {
@@ -142,6 +162,31 @@ export async function createConsultPost(
   return next;
 }
 
+export async function updateConsultPost(
+  id: number,
+  updates: Partial<Pick<ConsultPost, 'category' | 'title' | 'content' | 'secret' | 'password'>>
+): Promise<ConsultPost[]> {
+  if (supabase) {
+    await supabase.from('consult_posts').update(updates).eq('id', id);
+    return fetchConsultPosts();
+  }
+  const current = readLocal(CONSULT_KEY, DEFAULT_CONSULT);
+  const next = current.map((p) => (p.id === id ? { ...p, ...updates } : p));
+  writeLocal(CONSULT_KEY, next);
+  return next;
+}
+
+export async function deleteConsultPost(id: number): Promise<ConsultPost[]> {
+  if (supabase) {
+    await supabase.from('consult_posts').delete().eq('id', id);
+    return fetchConsultPosts();
+  }
+  const current = readLocal(CONSULT_KEY, DEFAULT_CONSULT);
+  const next = current.filter((p) => p.id !== id);
+  writeLocal(CONSULT_KEY, next);
+  return next;
+}
+
 export async function updateConsultReply(
   id: number,
   reply: string
@@ -156,13 +201,20 @@ export async function updateConsultReply(
   return next;
 }
 
+// ==================== FREE BOARD ====================
+
 export async function fetchFreePosts(): Promise<FreePost[]> {
   if (supabase) {
     const { data, error } = await supabase
       .from('free_posts')
       .select('*')
       .order('id', { ascending: false });
-    if (!error && data) return data as FreePost[];
+    if (!error && data) {
+      return (data as FreePost[]).map((p) => ({
+        ...p,
+        comments: Array.isArray(p.comments) ? p.comments : [],
+      }));
+    }
   }
   return readLocal(FREE_KEY, DEFAULT_FREE);
 }
@@ -170,12 +222,89 @@ export async function fetchFreePosts(): Promise<FreePost[]> {
 export async function createFreePost(
   post: Omit<FreePost, 'id'>
 ): Promise<FreePost[]> {
+  const pw = post.password || '';
   if (supabase) {
-    await supabase.from('free_posts').insert([post]);
+    // Try inserting with password column; if column doesn't exist yet, fall back cleanly
+    const { data, error } = await supabase
+      .from('free_posts')
+      .insert([post])
+      .select('id')
+      .single();
+    if (error) {
+      const { password: _ignored, ...withoutPw } = post;
+      const fallback = await supabase
+        .from('free_posts')
+        .insert([withoutPw])
+        .select('id')
+        .single();
+      if (fallback.data?.id && pw) {
+        saveLocalFreePostPw(fallback.data.id as number, pw);
+      }
+    } else if (data?.id && pw) {
+      saveLocalFreePostPw(data.id as number, pw);
+    }
+    return fetchFreePosts();
+  }
+  const id = Date.now();
+  const current = readLocal(FREE_KEY, DEFAULT_FREE);
+  const next = [{ ...post, id }, ...current];
+  writeLocal(FREE_KEY, next);
+  if (pw) saveLocalFreePostPw(id, pw);
+  return next;
+}
+
+export async function updateFreePost(
+  id: number,
+  updates: Partial<Pick<FreePost, 'title' | 'content' | 'notice'>>
+): Promise<FreePost[]> {
+  if (supabase) {
+    await supabase.from('free_posts').update(updates).eq('id', id);
     return fetchFreePosts();
   }
   const current = readLocal(FREE_KEY, DEFAULT_FREE);
-  const next = [{ ...post, id: Date.now() }, ...current];
+  const next = current.map((p) => (p.id === id ? { ...p, ...updates } : p));
+  writeLocal(FREE_KEY, next);
+  return next;
+}
+
+export async function deleteFreePost(id: number): Promise<FreePost[]> {
+  if (supabase) {
+    await supabase.from('free_posts').delete().eq('id', id);
+    return fetchFreePosts();
+  }
+  const current = readLocal(FREE_KEY, DEFAULT_FREE);
+  const next = current.filter((p) => p.id !== id);
+  writeLocal(FREE_KEY, next);
+  return next;
+}
+
+export async function saveFreeAdminReply(
+  id: number,
+  replyText: string
+): Promise<FreePost[]> {
+  const today = new Date().toISOString().slice(0, 10).replace(/-/g, '.');
+  const buildComments = (existing: FreeComment[]) => {
+    const others = (existing || []).filter((c) => !c.isAdmin);
+    if (!replyText.trim()) return others;
+    return [
+      { author: '스팅 관리자', text: replyText.trim(), date: today, isAdmin: true },
+      ...others,
+    ];
+  };
+
+  if (supabase) {
+    const current = await fetchFreePosts();
+    const target = current.find((p) => p.id === id);
+    if (target) {
+      const comments = buildComments(target.comments);
+      await supabase.from('free_posts').update({ comments }).eq('id', id);
+    }
+    return fetchFreePosts();
+  }
+  const current = readLocal(FREE_KEY, DEFAULT_FREE);
+  const next = current.map((p) =>
+    p.id === id ? { ...p, comments: buildComments(p.comments) } : p
+  );
   writeLocal(FREE_KEY, next);
   return next;
 }
@@ -200,6 +329,46 @@ export async function addFreeComment(
   writeLocal(FREE_KEY, next);
   return next;
 }
+
+export async function deleteFreeComment(
+  postId: number,
+  targetComment: FreeComment
+): Promise<FreePost[]> {
+  const filterOut = (list: FreeComment[]) => {
+    let removed = false;
+    return list.filter((c) => {
+      if (
+        !removed &&
+        c.author === targetComment.author &&
+        c.text === targetComment.text &&
+        c.date === targetComment.date &&
+        Boolean(c.isAdmin) === Boolean(targetComment.isAdmin)
+      ) {
+        removed = true;
+        return false;
+      }
+      return true;
+    });
+  };
+
+  if (supabase) {
+    const current = await fetchFreePosts();
+    const target = current.find((p) => p.id === postId);
+    if (target) {
+      const comments = filterOut(target.comments);
+      await supabase.from('free_posts').update({ comments }).eq('id', postId);
+    }
+    return fetchFreePosts();
+  }
+  const current = readLocal(FREE_KEY, DEFAULT_FREE);
+  const next = current.map((p) =>
+    p.id === postId ? { ...p, comments: filterOut(p.comments) } : p
+  );
+  writeLocal(FREE_KEY, next);
+  return next;
+}
+
+// ==================== ADMIN AUTH ====================
 
 const ADMIN_PW_KEY = 'sting_admin_pw_v1';
 const DEFAULT_ADMIN_PW = 'sting2026';
@@ -240,4 +409,3 @@ export async function changeAdminPassword(
   writeLocal(ADMIN_PW_KEY, newPassword.trim());
   return { ok: true, message: '관리자 비밀번호가 변경되었습니다.' };
 }
-

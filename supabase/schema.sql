@@ -21,6 +21,7 @@ create table if not exists free_posts (
   title text not null,
   author text not null,
   date text not null,
+  password text default '',
   content text not null,
   comments jsonb default '[]'::jsonb,
   created_at timestamptz default now()
