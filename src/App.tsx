@@ -202,7 +202,7 @@ export default function App() {
 
               <div className="announce-pill">
                 <span>
-                  [공지] 1:1 현장 대면 상담 진행 중 · {SITE_LINKS.address} (문의{' '}
+                  [공지] 1:1 입시상담 진행 중 · {SITE_LINKS.address} (문의{' '}
                   {SITE_LINKS.phone})
                 </span>
                 <button
@@ -410,7 +410,7 @@ export default function App() {
                     <div>
                       <span className="stagger-tag">1:1 문의</span>
                       <h3>비밀글 상담 게시판</h3>
-                      <p>윈터스쿨, 정규반, 현장 대면 상담 일정을 편하게 문의하세요.</p>
+                      <p>윈터스쿨, 정규반, 입시상담 일정을 편하게 문의하세요.</p>
                     </div>
                     <div className="circle-arrow">
                       <ArrowRight size={16} />
@@ -442,7 +442,7 @@ export default function App() {
                 <br />
                 15% 할인과 좌석 우선 선택 혜택을 받으세요
               </h2>
-              <p>1:1 현장 대면 상담을 통해 내부 공간을 직접 둘러보실 수 있습니다.</p>
+              <p>1:1 입시상담을 통해 맞춤형 학습·입시 안내와 내부 공간 투어를 받아보실 수 있습니다.</p>
               <div
                 style={{
                   display: 'flex',
@@ -792,7 +792,7 @@ export default function App() {
                 <span className="sec-label">1:1 CONSULTATION</span>
                 <h1>상담 게시판</h1>
                 <p>
-                  윈터스쿨, 정규반, 현장 대면 상담 등 궁금한 점을 남겨주세요. 비밀글 설정이 가능합니다.
+                  윈터스쿨, 정규반, 입시상담 등 궁금한 점을 남겨주세요. 비밀글 설정이 가능합니다.
                 </p>
               </div>
             </div>

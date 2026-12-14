@@ -29,7 +29,7 @@ import {
   type FreePost,
 } from '../lib/boardStore';
 
-const CONSULT_CATS = ['전체', '윈터스쿨', '정규반', '현장 대면 상담', '기타'];
+const CONSULT_CATS = ['전체', '윈터스쿨', '정규반', '입시상담', '기타'];
 
 interface BoardProps {
   adminMode: boolean;
