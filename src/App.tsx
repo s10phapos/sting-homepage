@@ -594,7 +594,7 @@ export default function App() {
                         href={SITE_LINKS.form}
                         target="_blank"
                         rel="noreferrer"
-                        className="pill-btn pill-soft"
+                        className="pill-btn pill-accent"
                       >
                         사전 예약하기
                       </a>

@@ -271,8 +271,8 @@ main {
 .pill-navy:hover { background: var(--royal); }
 .pill-accent { background: var(--accent); color: var(--white); }
 .pill-accent:hover { background: var(--royal); }
-.pill-soft { background: var(--surface); color: var(--navy); }
-.pill-soft:hover { background: var(--surface-2); }
+.pill-soft { background: var(--white); color: var(--navy); border: 1.5px solid #CBD5E1; }
+.pill-soft:hover { background: var(--surface-2); border-color: var(--royal); }
 
 /* Home Bento Hero */
 .bento-wrap {
