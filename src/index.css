@@ -1,21 +1,23 @@
 :root {
-  --navy: #0B2454;
-  --navy-dark: #07193B;
-  --royal: #1E5BB8;
-  --sky: #4B93E8;
-  --accent: #2563EB;
-  --cream: #FAF6EE;
-  --surface: #F4F6FA;
-  --surface-2: #EBF1FA;
+  --navy: #0D1F42;
+  --navy-dark: #07142E;
+  --royal: #1D4E89;
+  --sky: #3B76B8;
+  --accent: #1E40AF;
+  --cream: #F8F6F1;
+  --surface: #F6F7FA;
+  --surface-2: #ECF1F8;
   --white: #FFFFFF;
-  --text: #182235;
-  --muted: #64718A;
-  --border: #E4EAF3;
-  --warn: #D97706;
-  --radius-xl: 28px;
-  --radius-lg: 22px;
-  --radius-md: 16px;
-  --shadow-soft: 0 12px 32px rgba(11, 36, 84, 0.06);
+  --text: #141C2B;
+  --muted: #5C687E;
+  --border: #E2E7F0;
+  --border-strong: #CBD5E1;
+  --warn: #B45309;
+  --radius-xl: 26px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --shadow-soft: 0 1px 2px rgba(13, 31, 66, 0.04), 0 10px 28px rgba(13, 31, 66, 0.06);
+  --shadow-hover: 0 4px 10px rgba(13, 31, 66, 0.06), 0 16px 36px rgba(13, 31, 66, 0.1);
 }
 
 *, *::before, *::after {
@@ -29,13 +31,15 @@ html {
 }
 
 body {
-  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--text);
   background: var(--white);
-  line-height: 1.6;
+  line-height: 1.62;
+  letter-spacing: -0.015em;
   word-break: keep-all;
   overflow-wrap: break-word;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 .app-shell {
@@ -1381,4 +1385,140 @@ tr.meal td {
     background-position: center;
   }
 }
+
+/* ==================== REFINED BORDER & COLOR POLISH ==================== */
+.bento-card-top {
+  background: linear-gradient(145deg, #163C7A 0%, #2B62A8 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: var(--shadow-soft);
+}
+
+.bento-card-bottom {
+  background: var(--white);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.bento-card-bottom:hover {
+  background: var(--white);
+  border-color: rgba(29, 78, 137, 0.32);
+  box-shadow: var(--shadow-hover);
+}
+
+.announce-pill {
+  background: var(--cream);
+  border: 1px solid #E7E1D3;
+  box-shadow: 0 2px 10px rgba(13, 31, 66, 0.03);
+}
+
+.split-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.split-card:hover {
+  border-color: rgba(29, 78, 137, 0.28);
+  box-shadow: var(--shadow-hover);
+}
+
+.split-visual.v-blue {
+  background: linear-gradient(150deg, #163C7A 0%, #2E67B0 100%);
+}
+
+.split-visual.v-navy {
+  background: linear-gradient(150deg, #07142E 0%, #122C5A 100%);
+}
+
+.price-big {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+
+.feature-tab {
+  background: var(--white);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(13, 31, 66, 0.03);
+}
+
+.feature-tab:hover {
+  border-color: rgba(29, 78, 137, 0.3);
+}
+
+.feature-tab.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  box-shadow: 0 12px 28px rgba(13, 31, 66, 0.22);
+}
+
+.feature-tab.active .num {
+  color: var(--navy);
+}
+
+.showcase-panel {
+  background: linear-gradient(135deg, #FFFFFF 0%, var(--cream) 100%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+.stagger-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.stagger-card:hover {
+  border-color: rgba(29, 78, 137, 0.32);
+  box-shadow: var(--shadow-hover);
+}
+
+.stagger-tag {
+  background: var(--surface-2);
+  border: 1px solid rgba(29, 78, 137, 0.12);
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+.gallery-card {
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(29, 78, 137, 0.28);
+  box-shadow: var(--shadow-hover);
+}
+
+.floating-pill {
+  background: rgba(13, 31, 66, 0.92);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 14px 36px rgba(7, 20, 46, 0.34);
+}
+
+.floating-cta {
+  background: #F5E6C4;
+  color: var(--navy-dark);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  transition: background 0.15s ease;
+}
+
+.floating-cta:hover {
+  background: #FFFFFF;
+}
+
+.site-footer {
+  background: var(--cream);
+  border-top: 1px solid #E7E1D3;
+}
+
 
