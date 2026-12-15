@@ -5,6 +5,7 @@ import {
   HOME_TABS,
   NAV_ITEMS,
   SITE_LINKS,
+  SPACE_CARDS,
   TIMETABLE,
   type PageId,
 } from './data/siteData';
@@ -139,7 +140,13 @@ export default function App() {
           <div>
             <div className="container bento-wrap">
               <div className="bento-grid">
-                <div className="hero-main">
+                <div
+                  className="hero-main hero-3d-bg"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(95deg, rgba(7, 25, 59, 0.92) 0%, rgba(11, 36, 84, 0.56) 45%, rgba(11, 36, 84, 0.06) 100%), url('./images/3d-hero-space.jpg')",
+                  }}
+                >
                   <div>
                     <div className="hero-subcopy">
                       2027.01.02(토) 순천 신대지구 GRAND OPEN
@@ -160,7 +167,7 @@ export default function App() {
                   </div>
 
                   <div className="hero-main-bottom">
-                    <div style={{ fontSize: '0.86rem', color: '#CBD8EE' }}>
+                    <div style={{ fontSize: '0.86rem', color: '#E2E8F0' }}>
                       실전형 1~9교시 교시제 · 핸드폰 의무 수거 · 과목별 전담 멘토
                     </div>
                     <div className="hero-emblem-box">
@@ -178,7 +185,7 @@ export default function App() {
                     className="bento-card-top"
                     onClick={() => goPage('program')}
                   >
-                    <div>
+                    <div style={{ position: 'relative', zIndex: 2 }}>
                       <span className="bento-badge">15% 얼리버드 할인</span>
                       <h3>
                         2027 윈터스쿨
@@ -186,7 +193,14 @@ export default function App() {
                         A·B관리 선착순 모집
                       </h3>
                     </div>
-                    <span className="bento-more">프로그램 자세히 보기 +</span>
+                    <span className="bento-more" style={{ position: 'relative', zIndex: 2 }}>
+                      프로그램 자세히 보기 +
+                    </span>
+                    <img
+                      className="bento-mini-3d"
+                      src="./images/3d-planner-coaching.jpg"
+                      alt="윈터스쿨 플래너 3D"
+                    />
                   </button>
 
                   <button
@@ -250,6 +264,11 @@ export default function App() {
                   <div className="split-card">
                     <div className="split-visual v-blue">
                       <span className="bento-badge">A방식</span>
+                      <img
+                        className="split-3d-thumb"
+                        src="./images/3d-focus-system.jpg"
+                        alt="A관리 3D 일러스트"
+                      />
                       <div>
                         <div style={{ fontSize: '0.82rem', opacity: 0.9 }}>
                           자기주도 + 멘토링
@@ -282,6 +301,11 @@ export default function App() {
                   <div className="split-card">
                     <div className="split-visual v-navy">
                       <span className="bento-badge">B방식 · 추천</span>
+                      <img
+                        className="split-3d-thumb"
+                        src="./images/3d-planner-coaching.jpg"
+                        alt="B관리 3D 일러스트"
+                      />
                       <div>
                         <div style={{ fontSize: '0.82rem', opacity: 0.9 }}>
                           최적의 환경 + 밀착 점검
@@ -351,20 +375,59 @@ export default function App() {
                     ))}
                   </div>
 
-                  <div className="showcase-panel">
+                  <div className="showcase-panel showcase-panel-3d">
                     <div>
                       <span className="sec-label">POINT 0{activeTab + 1}</span>
                       <h3>{tabData.title}</h3>
                       <p>{tabData.desc}</p>
+                      <div className="caption-pills-left">
+                        {tabData.pills.map((pill) => (
+                          <span key={pill} className="caption-pill">
+                            {pill}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                    <div className="caption-pills">
-                      {tabData.pills.map((pill) => (
-                        <span key={pill} className="caption-pill">
-                          {pill}
-                        </span>
-                      ))}
-                    </div>
+                    <img
+                      className="showcase-photo"
+                      src={tabData.img}
+                      alt={tabData.title}
+                    />
                   </div>
+                </div>
+              </div>
+            </section>
+
+            {/* 섹션 2.5: 스팅 학습 공간 3D 시스템 갤러리 */}
+            <section className="sec-block" style={{ paddingTop: 16 }}>
+              <div className="container">
+                <div className="sec-header-row">
+                  <div>
+                    <span className="sec-label">STING SPACE SYSTEM</span>
+                    <h2>
+                      오직 몰입을 위한
+                      <br />
+                      스팅 학습 공간 시스템
+                    </h2>
+                  </div>
+                  <button
+                    className="pill-btn pill-soft"
+                    onClick={() => goPage('facility')}
+                  >
+                    시설·오시는 길 &gt;
+                  </button>
+                </div>
+
+                <div className="gallery-grid">
+                  {SPACE_CARDS.map((card) => (
+                    <div key={card.title} className="gallery-card">
+                      <img src={card.img} alt={card.title} />
+                      <div className="gallery-card-body">
+                        <strong>{card.title}</strong>
+                        <span>{card.desc}</span>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
             </section>
@@ -575,6 +638,11 @@ export default function App() {
                   <div className="split-card">
                     <div className="split-visual v-blue">
                       <span className="bento-badge">A방식</span>
+                      <img
+                        className="split-3d-thumb"
+                        src="./images/3d-focus-system.jpg"
+                        alt="A관리 3D 일러스트"
+                      />
                       <div>
                         <div>자기주도 + 멘토링</div>
                         <div className="price-big">1,122,000원</div>
@@ -604,6 +672,11 @@ export default function App() {
                   <div className="split-card">
                     <div className="split-visual v-navy">
                       <span className="bento-badge">B방식 · 추천</span>
+                      <img
+                        className="split-3d-thumb"
+                        src="./images/3d-planner-coaching.jpg"
+                        alt="B관리 3D 일러스트"
+                      />
                       <div>
                         <div>최적의 환경 + 밀착 점검</div>
                         <div className="price-big">1,249,500원</div>
@@ -719,19 +792,16 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="grid-3" style={{ marginBottom: 32 }}>
-                  <div className="gallery-slot">
-                    집중 학습실 전경
-                    <span>완공 사진 업데이트 예정</span>
-                  </div>
-                  <div className="gallery-slot">
-                    이중문 방음 복도
-                    <span>완공 사진 업데이트 예정</span>
-                  </div>
-                  <div className="gallery-slot">
-                    1:1 멘토링 · 상담실
-                    <span>완공 사진 업데이트 예정</span>
-                  </div>
+                <div className="gallery-grid" style={{ marginBottom: 32 }}>
+                  {SPACE_CARDS.map((card) => (
+                    <div key={card.title} className="gallery-card">
+                      <img src={card.img} alt={card.title} />
+                      <div className="gallery-card-body">
+                        <strong>{card.title}</strong>
+                        <span>{card.desc}</span>
+                      </div>
+                    </div>
+                  ))}
                 </div>
 
                 <div className="grid-2">
