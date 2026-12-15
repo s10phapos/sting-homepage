@@ -263,7 +263,7 @@ export default function App() {
                 <div className="split-cards">
                   <div className="split-card">
                     <div className="split-visual v-blue">
-                      <span className="bento-badge">A방식</span>
+                      <span className="bento-badge">A관리</span>
                       <img
                         className="split-3d-thumb"
                         src="./images/3d-focus-system.jpg"
@@ -300,7 +300,7 @@ export default function App() {
 
                   <div className="split-card">
                     <div className="split-visual v-navy">
-                      <span className="bento-badge">B방식 · 추천</span>
+                      <span className="bento-badge">B관리 · 추천</span>
                       <img
                         className="split-3d-thumb"
                         src="./images/3d-planner-coaching.jpg"
@@ -637,7 +637,7 @@ export default function App() {
                 <div className="split-cards" style={{ marginBottom: 44 }}>
                   <div className="split-card">
                     <div className="split-visual v-blue">
-                      <span className="bento-badge">A방식</span>
+                      <span className="bento-badge">A관리</span>
                       <img
                         className="split-3d-thumb"
                         src="./images/3d-focus-system.jpg"
@@ -671,7 +671,7 @@ export default function App() {
 
                   <div className="split-card">
                     <div className="split-visual v-navy">
-                      <span className="bento-badge">B방식 · 추천</span>
+                      <span className="bento-badge">B관리 · 추천</span>
                       <img
                         className="split-3d-thumb"
                         src="./images/3d-planner-coaching.jpg"
