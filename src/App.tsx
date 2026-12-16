@@ -269,8 +269,12 @@ export default function App() {
                         <div style={{ fontSize: '0.82rem', opacity: 0.9 }}>
                           자기주도 + 멘토링
                         </div>
+                        <div className="price-orig-row">
+                          <span className="price-orig">1,320,000원</span>
+                          <span className="price-off-badge">15% OFF</span>
+                        </div>
                         <div className="price-big">1,122,000원</div>
-                        <div style={{ fontSize: '0.76rem', opacity: 0.85 }}>
+                        <div style={{ fontSize: '0.75rem', opacity: 0.85, marginTop: 2 }}>
                           사전 예약 15% 할인가
                         </div>
                       </div>
@@ -306,8 +310,12 @@ export default function App() {
                         <div style={{ fontSize: '0.82rem', opacity: 0.9 }}>
                           최적의 환경 + 밀착 점검
                         </div>
+                        <div className="price-orig-row">
+                          <span className="price-orig">1,470,000원</span>
+                          <span className="price-off-badge">15% OFF</span>
+                        </div>
                         <div className="price-big">1,249,500원</div>
-                        <div style={{ fontSize: '0.76rem', opacity: 0.85 }}>
+                        <div style={{ fontSize: '0.75rem', opacity: 0.85, marginTop: 2 }}>
                           사전 예약 15% 할인가
                         </div>
                       </div>
@@ -640,9 +648,15 @@ export default function App() {
                         alt="A관리 3D 일러스트"
                       />
                       <div>
-                        <div>자기주도 + 멘토링</div>
+                        <div style={{ fontSize: '0.82rem', opacity: 0.9 }}>자기주도 + 멘토링</div>
+                        <div className="price-orig-row">
+                          <span className="price-orig">1,320,000원</span>
+                          <span className="price-off-badge">15% OFF</span>
+                        </div>
                         <div className="price-big">1,122,000원</div>
-                        <div style={{ fontSize: '0.78rem' }}>15% 할인 적용가</div>
+                        <div style={{ fontSize: '0.75rem', opacity: 0.85, marginTop: 2 }}>
+                          사전 예약 15% 할인가
+                        </div>
                       </div>
                     </div>
                     <div className="split-info">
@@ -674,9 +688,15 @@ export default function App() {
                         alt="B관리 3D 일러스트"
                       />
                       <div>
-                        <div>최적의 환경 + 밀착 점검</div>
+                        <div style={{ fontSize: '0.82rem', opacity: 0.9 }}>최적의 환경 + 밀착 점검</div>
+                        <div className="price-orig-row">
+                          <span className="price-orig">1,470,000원</span>
+                          <span className="price-off-badge">15% OFF</span>
+                        </div>
                         <div className="price-big">1,249,500원</div>
-                        <div style={{ fontSize: '0.78rem' }}>15% 할인 적용가</div>
+                        <div style={{ fontSize: '0.75rem', opacity: 0.85, marginTop: 2 }}>
+                          사전 예약 15% 할인가
+                        </div>
                       </div>
                     </div>
                     <div className="split-info">
