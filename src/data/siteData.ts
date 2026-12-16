@@ -36,7 +36,7 @@ export const HOME_TABS = [
     shortSub: '국·영·수·통사·통과 1:1 질의응답 및 로드맵',
     desc: '국·영·수·통합사회·통합과학 전담 멘토가 개인별 커리큘럼과 일간·주간 피드백, 1:1 질의응답을 맡고 김경민 입시연구소가 수시·정시 로드맵을 제시합니다.',
     pills: ['#국영수_통사통과_전담멘토', '#김경민입시연구소_1대1컨설팅'],
-    img: './images/3d-mentoring.jpg',
+    img: './images/3d-admissions-roadmap.jpg',
   },
   {
     title: '방음 특화 설계 & 자체 영어 특화 콘텐츠',
@@ -44,7 +44,7 @@ export const HOME_TABS = [
     shortSub: '이중문 방음 공간 · 기출 영단어장 · AI 자료',
     desc: '이중문 완충 공간과 창문·바닥 방음 시공으로 완벽한 몰입 환경을 만들고, 최근 2~3개년 기출 영단어장과 AI 맞춤 영어 학습 자료를 제공합니다.',
     pills: ['#이중문_방음특화_학습실', '#자체기출영단어장_AI맞춤자료'],
-    img: './images/3d-soundproof-zone.jpg',
+    img: './images/3d-english-ai.jpg',
   },
 ];
 

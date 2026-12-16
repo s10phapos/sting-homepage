@@ -198,8 +198,8 @@ export default function App() {
                     </span>
                     <img
                       className="bento-mini-3d"
-                      src="./images/3d-planner-coaching.jpg"
-                      alt="윈터스쿨 플래너 3D"
+                      src="./images/3d-winterschool-badge.jpg"
+                      alt="2027 윈터스쿨 모집 3D"
                     />
                   </button>
 
@@ -266,7 +266,7 @@ export default function App() {
                       <span className="bento-badge">A관리</span>
                       <img
                         className="split-3d-thumb"
-                        src="./images/3d-focus-system.jpg"
+                        src="./images/3d-track-a-self.jpg"
                         alt="A관리 3D 일러스트"
                       />
                       <div>
@@ -640,7 +640,7 @@ export default function App() {
                       <span className="bento-badge">A관리</span>
                       <img
                         className="split-3d-thumb"
-                        src="./images/3d-focus-system.jpg"
+                        src="./images/3d-track-a-self.jpg"
                         alt="A관리 3D 일러스트"
                       />
                       <div>
