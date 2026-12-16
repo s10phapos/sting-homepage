@@ -43,12 +43,8 @@ export default function App() {
         <div className="util-bar">
           <div className="util-inner">
             <div className="util-links">
-              <span>김경민 입시연구소</span>
-              <span className="util-sep">|</span>
-              <span>순천 신대지구</span>
-              <span className="util-sep">|</span>
               <a href={SITE_LINKS.blog} target="_blank" rel="noreferrer">
-                네이버 블로그
+                김경민 입시연구소
               </a>
             </div>
             <div className="util-links">
