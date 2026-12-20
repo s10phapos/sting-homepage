@@ -92,7 +92,8 @@
   - `branches/{지점}/meta/notificationSettings` 알림 설정
   - `branches/{지점}/meta/parentAlerts` 학부모 알림 로그
   - `branches/{지점}/meta/dailySpecialNotes` 금일 특이사항
-  - `meta.sentSummaries[date][sid] = "HH:MM"` 요약본 발송 기록
+  - `meta.sentSummaries[date][sid] = "HH:MM"` 요약본 발송 기록 (다른 날 발송 시 `"MM/DD HH:MM"`)
+  - `meta.scheduledSummaries[date][sid] = { sendDate:'YYYY-MM-DD', time:'HH:MM', status:'SCHEDULED'|'SENT', sentAt }` 요약본 예약 발송
   - `meta.pendingSummaries[date][sid].status` 요약본 검토 대기열
   - `vocabQuizLogs/__webPushSubs/{branch}/{sid}` 웹푸시 구독 정보
 - **로컬 SQLite** `study_cafe.db` (PC server.py)
@@ -102,16 +103,13 @@
 
 ## 5. 진행 중 / 남은 작업 (우선순위)
 
-### 🔴 1) 요약본 예약 발송 기능 (진행 중, 코드 수정 전)
-원장님 요구: "하원 시간이 늦으면 밤에 알림이 실례 → 다음날 원하는 시간에 발송. 발송 여부 확인 가능하게, 시간은 빈칸으로 두고 입력한 시간에 발송."
-- 흐름: 하원 → 검토 대기열 → 원장 확인 → **학생별(및 일괄) 시간 입력칸(빈칸)** 에 HH:MM 입력 → 해당 시각 자동 발송. "지금 즉시 발송" 버튼 유지.
-- 상태 표시: **미발송 / 예약됨(HH:MM) / 발송완료(HH:MM)**
-- 구현 계획:
-  - 데이터: `meta.scheduledSummaries[dateStr][sid] = { time:'HH:MM', status:'SCHEDULED'|'SENT', sentAt }`
-  - 웹: `aiStaffManager.js` 표(약 678~723행, "요약본 완성도 · 확인 후 발송" 열)에 시간 입력 + 예약 버튼, 관리자 페이지 열려 있는 동안 30초 간격 체크 후 `sendSummaryBatchNow(sid)` 호출 → `sentSummaries` 기록.
-  - PC: `kiosk_ai_engine.py` 스케줄러 루프에 예약 확인 로직 추가 (웹이 닫혀 있어도 발송).
-  - 요약 제목/내용 날짜는 **학습한 날짜(전날)** 기준.
-  - 수정 후 `aiStaffManager.js` 버전 올리고 `public/` 동기화.
+### ✅ 1) 요약본 예약 발송 기능 (완료 · 2026-12-20)
+- `aiStaffManager.js?v=20261220_kbd1`:
+  - 상단 요약 배지(`✅ 발송완료 N명` · `⏰ 예약됨 M명` · `⬜ 미발송 K명`) 및 학생별 상태 배지(`예약됨 내일 HH:MM ✕` 취소 버튼 포함).
+  - 일괄 예약 바 및 학생별 예약 시간 입력칸을 **빈칸 + 키보드 전용 숫자 입력**으로 변경(시계 피커 제거, `0900`→`09:00` 자동 포맷, `9:00`/`900`/`0900` 지원).
+  - 입력한 시각이 이미 지난 경우 자동으로 다음날 해당 시각으로 예약. `지금발송` / 즉시 일괄 발송 버튼 유지.
+  - 요약본 제목/첫 줄 날짜 표기를 `📅 YYYY-MM-DD 이름 학생 학습 요약`으로 정리.
+  - 웹 관리자(30초 주기) + 매장 PC `kiosk_ai_engine.py` `run_scheduled_summaries_check`(30초 주기) 이중 자동 발송.
 
 ### 🟠 2) 플래너 주소 변경 `stingstudy.web.app`
 - 원장님이 Firebase 콘솔 → Hosting → "사이트 추가" → `stingstudy` 생성 (+ Authentication 승인된 도메인에 `stingstudy.web.app` 추가) 후 알려주기로 함.
@@ -130,6 +128,9 @@
 
 ## 6. 최근 커밋 (sting-study-cafe)
 ```
+(최신) 예약시간 입력칸 키보드 전용(시계 피커 제거) + 자동 HH:MM 포맷
+4d7009b 요약본 예약 발송 + 발송상태 배지(미발송/예약됨/발송완료) + PC 스케줄러
+5f7abd5 ROADMAP.md 인수인계 문서 추가
 ddcd457 좌석표 CAD 배지 제거, 제목 "STING 순천신대점 실시간 좌석표"
 7ec891a 학생목록 7열 + 금일 특이사항 인라인 입력
 6dd9de5 좌석표를 대시보드 탭으로 통합, 좌석표 탭 제거
