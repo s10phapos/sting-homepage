@@ -283,9 +283,8 @@ export default function App() {
                       <div>
                         <h3>A관리 프로그램</h3>
                         <ul>
-                          <li>• 4대 기본관리 (교시제·출결·폰·졸음)</li>
-                          <li>• 요청 시 과목별 공부·입시 상담</li>
-                          <li>• 자체 기출 영단어장 제공</li>
+                          <li>• 4대 기본관리(교시제, 출결, 폰, 졸음)</li>
+                          <li>• 필요 시 과목별 계획 및 입시컨설팅</li>
                         </ul>
                       </div>
                       <button
@@ -324,9 +323,12 @@ export default function App() {
                       <div>
                         <h3>B관리 프로그램</h3>
                         <ul>
-                          <li>• 4대 기본관리 + 정기 입시 컨설팅</li>
-                          <li>• 플래너·영문법·영단어 진도 점검</li>
-                          <li>• AI 맞춤 영어 자료 & 세부 코칭</li>
+                          <li>• 4대 기본관리(교시제, 출결, 폰, 졸음)</li>
+                          <li>
+                            • <strong>과목별(국,영,수,사,과) 학습관리</strong>
+                          </li>
+                          <li>• 스팅 영단어 기출어휘 테스트</li>
+                          <li>• 입시컨설팅</li>
                         </ul>
                       </div>
                       <button
@@ -600,14 +602,28 @@ export default function App() {
                       style={{
                         color: 'var(--text)',
                         fontWeight: 600,
-                        marginBottom: 8,
+                        marginBottom: 10,
                       }}
                     >
                       중앙대학교 영어영문학과 졸업 · 진로진학상담사 1급 · 『웃겨토익』 저자
                     </p>
-                    <p>
-                      전) 배곧 스팅 영어학원 원장, 부평 리즈탑 어학원 원장, 목동 길벗학원·서울 대일학원·민병철어학원 강사 역임. 순천 조례동 '내공 관리형 스터디카페' 운영 노하우를 담아 신대지구에 '스팅 관리형 독서실 카페'를 오픈합니다.
-                    </p>
+                    <ul
+                      style={{
+                        listStyle: 'none',
+                        padding: 0,
+                        margin: 0,
+                        display: 'grid',
+                        gap: 6,
+                        color: 'var(--muted)',
+                        fontSize: '0.94rem',
+                        lineHeight: 1.55,
+                      }}
+                    >
+                      <li>• 전) 배곧 위더스 영어학원 원장</li>
+                      <li>• 전) 부평 리즈탑 어학원 원장</li>
+                      <li>• 목동 길벗학원·서울 대일학원·민병철어학원 강사 역임</li>
+                      <li>• 내공 관리형 스터디카페 순천점 관리자</li>
+                    </ul>
                   </div>
                   <a
                     href={SITE_LINKS.blog}
@@ -663,9 +679,8 @@ export default function App() {
                       <div>
                         <h3>A관리 프로그램</h3>
                         <ul>
-                          <li>• 4대 기본관리 (출결·폰·졸음·교시제)</li>
-                          <li>• 요청 시 과목별 공부·입시 상담</li>
-                          <li>• 자체 윈터스쿨 기출 영단어장</li>
+                          <li>• 4대 기본관리(교시제, 출결, 폰, 졸음)</li>
+                          <li>• 필요 시 과목별 계획 및 입시컨설팅</li>
                         </ul>
                       </div>
                       <a
@@ -703,11 +718,12 @@ export default function App() {
                       <div>
                         <h3>B관리 프로그램</h3>
                         <ul>
-                          <li>• 4대 기본관리 + 정기 입시 컨설팅</li>
+                          <li>• 4대 기본관리(교시제, 출결, 폰, 졸음)</li>
                           <li>
-                            • <strong>플래너·영문법·영단어 진도 점검</strong>
+                            • <strong>과목별(국,영,수,사,과) 학습관리</strong>
                           </li>
-                          <li>• AI 맞춤 영어 자료 & 세부 코칭</li>
+                          <li>• 스팅 영단어 기출어휘 테스트</li>
+                          <li>• 입시컨설팅</li>
                         </ul>
                       </div>
                       <a
