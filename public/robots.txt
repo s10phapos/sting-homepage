@@ -1,2 +1,33 @@
+# STING 관리형 독서실 카페 순천신대점 - 모든 검색엔진 및 AI 검색 허용
 User-agent: *
-Disallow: /
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: NaverBot
+Allow: /
+
+User-agent: Daumoa
+Allow: /
+
+User-agent: bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://stingcafe.vercel.app/sitemap.xml
+Host: https://stingcafe.vercel.app

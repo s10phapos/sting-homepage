@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://stingcafe.vercel.app/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://stingcafe.vercel.app/sting-logo.png</image:loc>
+      <image:title>스팅 관리형 독서실 카페 순천신대점 로고</image:title>
+      <image:caption>순천 신대지구 스팅 관리형 독서실 카페 (김경민 입시연구소)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://stingcafe.vercel.app/images/3d-study-cubicle-centered.jpg</image:loc>
+      <image:title>스팅 관리형 독서실 카페 순천신대점 1인 집중 학습 공간</image:title>
+      <image:caption>남학생실 52석, 여학생실 31석 총 83석 이중문 방음 학습실</image:caption>
+    </image:image>
+  </url>
+</urlset>
