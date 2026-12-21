@@ -489,7 +489,7 @@ export default function App() {
                   >
                     <div>
                       <span className="stagger-tag">1:1 문의</span>
-                      <h3>비밀글 상담 게시판</h3>
+                      <h3>상담 게시판</h3>
                       <p>윈터스쿨, 정규반, 입시상담 일정을 편하게 문의하세요.</p>
                     </div>
                     <div className="circle-arrow">
